@@ -71,88 +71,26 @@ CTかMRIで腫瘍の肥大化が極端でなければ良性、半年で１ｃｍ
 - <a href="#section13">No.12 ーーー</a>
 
 ---
-
 ## 【資料】
 
-
 <a href="/MARKDOWN/reading-item/floidhyzer.html"
-   onclick="return checkPassword(event, this.href);">
+   onclick="return checkPassword(event, this.href, '12.345');">
   <small>→→→</small>
 </a>
 
-<script>
-function checkPassword(event, targetUrl) {
-  event.preventDefault();
-
-  const password = prompt("パスワードを入力してください");
-
-  if (password === "12.345") {
-
-    let navigated = false;
-
-    function goToTarget() {
-      if (navigated) return;
-      navigated = true;
-      window.location.href = targetUrl;
-    }
-
-    if (typeof gtag === "function") {
-      gtag('event', 'protected_link_success', {
-        content_name: 'floidhyzer',
-        link_id: 'reading_item',
-        event_callback: goToTarget,
-        event_timeout: 2000
-      });
-
-      setTimeout(goToTarget, 2000);
-
-    } else {
-      goToTarget();
-    }
-
-  } else if (password !== null) {
-    alert("パスワードが違います");
-  }
-
-  return false;
-}
-</script>
-
-<a href="/MARKDOWN/reading-item/01_music_story.html"
-   onclick="return checkPassword(event, this.href);">
+<a href="/MARKDOWN/reading-item/webfm/01_music_story.html"
+   onclick="return checkPassword(event, this.href, '12345');">
   <small>webfm</small>
 </a>
 
 <script>
-function checkPassword(event, targetUrl) {
+function checkPassword(event, targetUrl, correctPassword) {
   event.preventDefault();
 
   const password = prompt("パスワードを入力してください");
 
-  if (password === "12345") {
-
-    let navigated = false;
-
-    function goToTarget() {
-      if (navigated) return;
-      navigated = true;
-      window.location.href = targetUrl;
-    }
-
-    if (typeof gtag === "function") {
-      gtag('event', 'protected_link_success', {
-        content_name: '01_music_story',
-        link_id: 'reading_item',
-        event_callback: goToTarget,
-        event_timeout: 2000
-      });
-
-      setTimeout(goToTarget, 2000);
-
-    } else {
-      goToTarget();
-    }
-
+  if (password === correctPassword) {
+    window.location.href = targetUrl;
   } else if (password !== null) {
     alert("パスワードが違います");
   }
@@ -164,5 +102,4 @@ function checkPassword(event, targetUrl) {
 - <a href="#section16">No.15ーーー</a>
 - <a href="#section17">No.16ーーー</a>
 
----
 
